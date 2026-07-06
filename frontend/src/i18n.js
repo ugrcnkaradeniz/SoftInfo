@@ -5,12 +5,12 @@ import { initReactI18next } from "react-i18next";
 const resources = {
   tr: {
     translation: {
-      appName: "SkillHub",
+      appName: "SoftInfo",
       nav: {
         home: "Ana Sayfa",
         istqb: "ISTQB",
         softSkills: "Soft Skills",
-        interview: "Mülakat Hazırlık",
+        interview: "Mülakat Atölyesi",
       },
       home: {
         heroTitle: "Test Sektörü için Öğrenme Alanın",
@@ -19,7 +19,7 @@ const resources = {
         dailyTipTitle: "Günün Konusu",
         exploreIstqb: "ISTQB Konularını Keşfet",
         exploreSoftSkills: "Soft Skills Konularını Keşfet",
-        exploreInterview: "Mülakat Sorularına Bak",
+        exploreInterview: "Mülakat Atölyesini Keşfet",
       },
       common: {
         loading: "Yükleniyor...",
@@ -29,7 +29,7 @@ const resources = {
         realWorldExample: "Gerçek İş Deneyiminden Örnek",
       },
       interview: {
-        title: "Teknik Mülakat Hazırlığı",
+        title: "Mülakat Atölyesi",
         subtitle: "Test/QA pozisyonları için sık sorulan sorular ve örnek cevaplar.",
         all: "Tümü",
         junior: "Junior",
@@ -41,12 +41,12 @@ const resources = {
   },
   en: {
     translation: {
-      appName: "SkillHub",
+      appName: "SoftInfo",
       nav: {
         home: "Home",
         istqb: "ISTQB",
         softSkills: "Soft Skills",
-        interview: "Interview Prep",
+        interview: "Interview Workshop",
       },
       home: {
         heroTitle: "Your Learning Space for the Testing Industry",
@@ -55,7 +55,7 @@ const resources = {
         dailyTipTitle: "Today's Topic",
         exploreIstqb: "Explore ISTQB Topics",
         exploreSoftSkills: "Explore Soft Skills Topics",
-        exploreInterview: "Browse Interview Questions",
+        exploreInterview: "Explore the Interview Workshop",
       },
       common: {
         loading: "Loading...",
@@ -65,7 +65,7 @@ const resources = {
         realWorldExample: "Real-World Experience Example",
       },
       interview: {
-        title: "Technical Interview Prep",
+        title: "Interview Workshop",
         subtitle: "Commonly asked questions and sample answers for Test/QA roles.",
         all: "All",
         junior: "Junior",

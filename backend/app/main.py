@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.routers import daily_tip, interview_questions, topics
 
-app = FastAPI(title="SkillHub API")
+app = FastAPI(title="SoftInfo API")
 
 app.add_middleware(
     CORSMiddleware,
