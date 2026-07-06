@@ -1,0 +1,35 @@
+:root {
+  --text: #3f3d4a;
+  --text-h: #101018;
+  --bg: #fafafc;
+  --border: #e5e4e7;
+  --accent: #6d3bff;
+  --accent-bg: rgba(109, 59, 255, 0.08);
+  --card-bg: #ffffff;
+  --shadow: rgba(16, 16, 24, 0.06) 0 4px 16px;
+
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  font: 16px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
