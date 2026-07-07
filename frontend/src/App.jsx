@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import FlashcardStudy from "./pages/FlashcardStudy";
 import Home from "./pages/Home";
 import InterviewPrep from "./pages/InterviewPrep";
 import TopicDetail from "./pages/TopicDetail";
@@ -27,6 +28,10 @@ function App() {
               />
             }
           />
+          <Route
+            path="/istqb/flashcards"
+            element={<FlashcardStudy source="topics" category="istqb" basePath="/istqb" />}
+          />
           <Route path="/istqb/:slug" element={<TopicDetail backPath="/istqb" />} />
           <Route
             path="/soft-skills"
@@ -39,8 +44,16 @@ function App() {
               />
             }
           />
+          <Route
+            path="/soft-skills/flashcards"
+            element={<FlashcardStudy source="topics" category="soft_skills" basePath="/soft-skills" />}
+          />
           <Route path="/soft-skills/:slug" element={<TopicDetail backPath="/soft-skills" />} />
           <Route path="/interview-prep" element={<InterviewPrep />} />
+          <Route
+            path="/interview-prep/flashcards"
+            element={<FlashcardStudy source="interview" basePath="/interview-prep" />}
+          />
         </Routes>
       </main>
     </div>

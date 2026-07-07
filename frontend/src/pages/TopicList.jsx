@@ -23,8 +23,15 @@ export default function TopicList({ category, title, subtitle, basePath }) {
 
   return (
     <div className="page">
-      <h1>{title}</h1>
-      <p className="subtitle">{subtitle}</p>
+      <div className="page-header-row">
+        <div>
+          <h1>{title}</h1>
+          <p className="subtitle">{subtitle}</p>
+        </div>
+        <Link to={`${basePath}/flashcards`} className="study-btn">
+          🗂 {t("flashcards.studyButton")}
+        </Link>
+      </div>
 
       {status === "loading" && <p>{t("common.loading")}</p>}
       {status === "error" && <p>{t("common.error")}</p>}

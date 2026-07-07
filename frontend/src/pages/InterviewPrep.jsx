@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import { currentLang, pick } from "../utils/localize";
+import { isLearned, markLearned, unmarkLearned } from "../utils/progress";
 
 const DIFFICULTIES = ["all", "junior", "mid", "senior"];
 
 export default function InterviewPrep() {
   const { t, i18n } = useTranslation();
   const lang = currentLang(i18n.language);
+  const [searchParams] = useSearchParams();
   const [questions, setQuestions] = useState([]);
   const [status, setStatus] = useState("loading");
   const [difficulty, setDifficulty] = useState("all");
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState(() => {
+    const raw = searchParams.get("q");
+    return raw ? Number(raw) : null;
+  });
+  const [learnedIds, setLearnedIds] = useState(() => new Set());
 
   useEffect(() => {
     setStatus("loading");
@@ -21,14 +28,41 @@ export default function InterviewPrep() {
       .then((res) => {
         setQuestions(res.data);
         setStatus("ready");
+        setLearnedIds(new Set(res.data.filter((q) => isLearned(`question:${q.id}`)).map((q) => q.id)));
       })
       .catch(() => setStatus("error"));
   }, [difficulty]);
 
+  function toggleOpen(id) {
+    setOpenId((current) => (current === id ? null : id));
+  }
+
+  function toggleLearned(id) {
+    const key = `question:${id}`;
+    setLearnedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) {
+        unmarkLearned(key);
+        next.delete(id);
+      } else {
+        markLearned(key);
+        next.add(id);
+      }
+      return next;
+    });
+  }
+
   return (
     <div className="page">
-      <h1>{t("interview.title")}</h1>
-      <p className="subtitle">{t("interview.subtitle")}</p>
+      <div className="page-header-row">
+        <div>
+          <h1>{t("interview.title")}</h1>
+          <p className="subtitle">{t("interview.subtitle")}</p>
+        </div>
+        <Link to="/interview-prep/flashcards" className="study-btn">
+          🗂 {t("flashcards.studyButton")}
+        </Link>
+      </div>
 
       <div className="filter-row">
         {DIFFICULTIES.map((d) => (
@@ -50,7 +84,7 @@ export default function InterviewPrep() {
           const isOpen = openId === q.id;
           return (
             <div key={q.id} className="card qa-item">
-              <button className="qa-question" onClick={() => setOpenId(isOpen ? null : q.id)}>
+              <button className="qa-question" onClick={() => toggleOpen(q.id)}>
                 <span className={`tag tag-${q.difficulty}`}>{t(`interview.${q.difficulty}`)}</span>
                 {pick(q, "question", lang)}
               </button>
@@ -63,6 +97,12 @@ export default function InterviewPrep() {
                       <p>{pick(q, "real_world_example", lang)}</p>
                     </div>
                   )}
+                  <button
+                    className={learnedIds.has(q.id) ? "learn-btn active" : "learn-btn"}
+                    onClick={() => toggleLearned(q.id)}
+                  >
+                    {learnedIds.has(q.id) ? `✓ ${t("progress.learned")}` : t("progress.markLearned")}
+                  </button>
                 </div>
               )}
             </div>

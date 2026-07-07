@@ -4,12 +4,12 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.models.topic import Topic, TopicCategory
-from app.schemas.topic import TopicDetail, TopicListItem
+from app.schemas.topic import TopicDetail
 
 router = APIRouter(prefix="/api/topics", tags=["topics"])
 
 
-@router.get("", response_model=list[TopicListItem])
+@router.get("", response_model=list[TopicDetail])
 def list_topics(
     category: TopicCategory = Query(...),
     db: Session = Depends(get_db),

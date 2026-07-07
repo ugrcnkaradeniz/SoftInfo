@@ -19,7 +19,13 @@ const resources = {
         dailyTipTitle: "Günün Konusu",
         exploreIstqb: "ISTQB Konularını Keşfet",
         exploreSoftSkills: "Soft Skills Konularını Keşfet",
-        exploreInterview: "Mülakat Atölyesini Keşfet",
+        categories: {
+          istqb: "ISTQB Temelleri",
+          softSkills: "Soft Skills",
+          interview: "Mülakat Atölyesi",
+          interviewSub: "Java, Selenium, Cypress",
+        },
+        progressLabel: "Öğrendiğin Kartlar: {{learned}}/{{total}}",
       },
       common: {
         loading: "Yükleniyor...",
@@ -36,6 +42,31 @@ const resources = {
         mid: "Mid",
         senior: "Senior",
         answer: "Cevap",
+      },
+      search: {
+        placeholder: "Ara... (örn. SDLC)",
+        noResults: "Sonuç bulunamadı.",
+        topics: "Konular",
+        questions: "Mülakat Soruları",
+      },
+      settings: {
+        title: "Ayarlar",
+        dailyTipCategory: "Günün Konusu Tercihi",
+        categories: {
+          mixed: "Karışık",
+          istqb: "ISTQB",
+          soft_skills: "Soft Skills",
+        },
+      },
+      progress: {
+        markLearned: "Öğrendim",
+        learned: "Öğrendin",
+      },
+      flashcards: {
+        studyButton: "Kartlarla Çalış",
+        theory: "Teorik Bilgi",
+        repeat: "Tekrar Et",
+        done: "Bu kategorideki tüm kartları tamamladın!",
       },
     },
   },
@@ -55,7 +86,13 @@ const resources = {
         dailyTipTitle: "Today's Topic",
         exploreIstqb: "Explore ISTQB Topics",
         exploreSoftSkills: "Explore Soft Skills Topics",
-        exploreInterview: "Explore the Interview Workshop",
+        categories: {
+          istqb: "ISTQB Fundamentals",
+          softSkills: "Soft Skills",
+          interview: "Interview Workshop",
+          interviewSub: "Java, Selenium, Cypress",
+        },
+        progressLabel: "Cards Learned: {{learned}}/{{total}}",
       },
       common: {
         loading: "Loading...",
@@ -72,6 +109,31 @@ const resources = {
         mid: "Mid",
         senior: "Senior",
         answer: "Answer",
+      },
+      search: {
+        placeholder: "Search... (e.g. SDLC)",
+        noResults: "No results found.",
+        topics: "Topics",
+        questions: "Interview Questions",
+      },
+      settings: {
+        title: "Settings",
+        dailyTipCategory: "Daily Topic Preference",
+        categories: {
+          mixed: "Mixed",
+          istqb: "ISTQB",
+          soft_skills: "Soft Skills",
+        },
+      },
+      progress: {
+        markLearned: "Mark as Learned",
+        learned: "Learned",
+      },
+      flashcards: {
+        studyButton: "Study with Flashcards",
+        theory: "Theoretical Info",
+        repeat: "Repeat",
+        done: "You've completed all cards in this category!",
       },
     },
   },
